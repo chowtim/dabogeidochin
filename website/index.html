@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="zh-Hant-HK">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
+  <meta name="theme-color" media="(prefers-color-scheme: light)" content="#e7f0e4">
+  <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#101814">
+  <meta name="color-scheme" content="light dark">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="打波幾多錢">
+  <title>打波幾多錢</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="apple-touch-icon" href="icons/icon-180.png">
+  <link rel="icon" href="icons/icon-192.png" type="image/png">
+  <link rel="stylesheet" href="css/app.css">
+</head>
+<body>
+  <div class="app">
+    <h1>打波幾多錢</h1>
+    <form id="form" autocomplete="off">
+      <fieldset>
+        <legend>羽毛球</legend>
+        <div class="step-field">
+          <label for="shuttlecocks">用咗幾多隻</label>
+          <p class="hint" id="shuttle-hint">一隻一隻計，唔係幾多筒。</p>
+          <div class="stepper">
+            <button type="button" id="shuttle-minus" aria-label="少一隻">−</button>
+            <input id="shuttlecocks" name="shuttlecocks" type="text" inputmode="numeric" enterkeyhint="done" autocomplete="off" autocapitalize="off" spellcheck="false" aria-describedby="shuttle-hint">
+            <button type="button" id="shuttle-plus" aria-label="多一隻">+</button>
+          </div>
+        </div>
+        <label class="money-field" for="pricePerTube">每筒幾多錢
+          <span class="money-input">
+            <span class="prefix" aria-hidden="true">HK$</span>
+            <input id="pricePerTube" name="pricePerTube" type="text" inputmode="decimal" enterkeyhint="done" autocomplete="off" autocapitalize="off" spellcheck="false">
+          </span>
+        </label>
+        <details class="per-tube">
+          <summary>每筒幾多隻 · <span id="per-tube-shown">12</span></summary>
+          <label class="money-field" for="perTube">每筒幾多隻
+            <input id="perTube" name="perTube" type="text" inputmode="numeric" enterkeyhint="done" value="12" autocomplete="off" autocapitalize="off" spellcheck="false">
+          </label>
+        </details>
+      </fieldset>
+
+      <fieldset>
+        <legend>場地</legend>
+        <div class="step-field">
+          <label for="courts">幾多個場</label>
+          <div class="stepper">
+            <button type="button" id="courts-minus" aria-label="少一個場">−</button>
+            <input id="courts" name="courts" type="text" inputmode="numeric" enterkeyhint="done" value="1" autocomplete="off" spellcheck="false">
+            <button type="button" id="courts-plus" aria-label="多一個場">+</button>
+          </div>
+        </div>
+        <div class="step-field">
+          <label for="hours">打幾耐</label>
+          <p class="hint" id="hours-hint">0.5 個鐘一格，例如 0.5、1、1.5、2。</p>
+          <div class="stepper">
+            <button type="button" id="hours-minus" aria-label="少半個鐘">−</button>
+            <input id="hours" name="hours" type="text" inputmode="decimal" enterkeyhint="done" value="2" autocomplete="off" spellcheck="false" aria-describedby="hours-hint">
+            <button type="button" id="hours-plus" aria-label="多半個鐘">+</button>
+          </div>
+        </div>
+        <div id="court-fees"></div>
+      </fieldset>
+
+      <fieldset>
+        <legend>人數</legend>
+        <div class="step-field">
+          <label for="participants">幾多人分</label>
+          <div class="stepper">
+            <button type="button" id="people-minus" aria-label="少一個人">−</button>
+            <input id="participants" name="participants" type="text" inputmode="numeric" enterkeyhint="done" autocomplete="off" spellcheck="false">
+            <button type="button" id="people-plus" aria-label="多一個人">+</button>
+          </div>
+        </div>
+      </fieldset>
+      <button class="go" id="go" type="submit">計一計</button>
+    </form>
+
+    <section class="slip" id="slip" aria-live="polite" aria-label="今場分帳"></section>
+    <section class="forward" id="share-box" hidden>
+      <label class="money-field" for="share-template">分享訊息
+        <textarea id="share-template" rows="2" enterkeyhint="done" autocomplete="off" autocapitalize="off" spellcheck="false"></textarea>
+      </label>
+      <p class="hint" id="share-hint">有 xx.x 先會換成每人幾多。</p>
+      <p class="preview" id="share-preview"></p>
+      <div class="message-actions">
+        <button type="button" id="copy-message">複製訊息</button>
+        <button type="button" id="share-message">分享</button>
+      </div>
+      <p class="hint" id="share-status" role="status"></p>
+    </section>
+    <p class="local-note">每筒價錢、場租同分享訊息只會記喺呢部手機，唔會上傳。</p>
+  </div>
+  <div class="bar" id="bar" hidden aria-hidden="true"></div>
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>
